@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dime Shock — RFP Generator · The New Starting Point for Experiential Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --carbon:    #0c0d0f;
+  --carbon-2:  #111316;
+  --carbon-3:  #181b20;
+  --carbon-4:  #20242c;
+  --carbon-5:  #282d38;
+  --blue:      #1a6fff;
+  --blue-hi:   #4d96ff;
+  --blue-glow: rgba(26,111,255,0.22);
+  --blue-dim:  rgba(26,111,255,0.09);
+  --white:     #eef1f6;
+  --white-60:  rgba(238,241,246,0.6);
+  --white-30:  rgba(238,241,246,0.3);
+  --white-10:  rgba(238,241,246,0.07);
+  --border:    rgba(238,241,246,0.08);
+  --border-b:  rgba(26,111,255,0.28);
+  --success:   #00d68f;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--carbon);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ─────────────────────────────── */
+.cursor-dot {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--blue);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s, background 0.2s;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--blue-glow);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s cubic-bezier(0.25,0.46,0.45,0.94), width 0.2s, height 0.2s, border-color 0.2s;
+}
+body:has(a:hover) .cursor-ring,
+body:has(button:hover) .cursor-ring {
+  width: 52px; height: 52px;
+  border-color: rgba(26,111,255,0.5);
+}
+
+/* ── GRID TEXTURE ──────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(26,111,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,111,255,0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAV ────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 48px;
+  background: rgba(12,13,15,0.8);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 4px;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--blue); }
+
+.nav-links {
+  display: flex; gap: 36px; align-items: center;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: var(--white-60);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  background: var(--blue);
+  color: #fff !important;
+  padding: 9px 22px;
+  border-radius: 8px;
+  font-weight: 600 !important;
+  transition: all 0.2s !important;
+  box-shadow: 0 0 0 0 var(--blue-glow);
+}
+.nav-cta:hover {
+  background: var(--blue-hi) !important;
+  box-shadow: 0 0 20px var(--blue-glow) !important;
+  color: #fff !important;
+}
+
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+}
+
+/* ── HERO ────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  padding: 120px 48px 80px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Glowing orb */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -10%; right: -5%;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(26,111,255,0.12) 0%, transparent 70%);
+  pointer-events: none;
+  animation: orb-breathe 6s ease-in-out infinite;
+}
+@keyframes orb-breathe {
+  0%,100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--blue-dim);
+  border: 1px solid var(--border-b);
+  border-radius: 100px;
+  padding: 7px 16px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: var(--blue-hi);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.pulse-dot {
+  width: 6px; height: 6px;
+  background: var(--blue);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.3;transform:scale(0.6)} }
+
+.hero-headline {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(64px, 10vw, 130px);
+  line-height: 0.92;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  max-width: 900px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.25s ease both;
+}
+.hero-headline .blue { color: var(--blue); }
+.hero-headline .outline {
+  -webkit-text-stroke: 2px var(--white-30);
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: clamp(16px, 2vw, 20px);
+  color: var(--white-60);
+  max-width: 520px;
+  line-height: 1.65;
+  margin-bottom: 44px;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.4s ease both;
+}
+
+.hero-actions {
+  display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.55s ease both;
+}
+
+.btn-hero-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  padding: 17px 36px;
+  border-radius: 10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 2.5px;
+  transition: all 0.25s;
+  box-shadow: 0 6px 30px rgba(26,111,255,0.4);
+}
+.btn-hero-primary:hover {
+  background: var(--blue-hi);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(26,111,255,0.55);
+}
+.btn-hero-primary .arrow { transition: transform 0.2s; }
+.btn-hero-primary:hover .arrow { transform: translateX(4px); }
+
+.btn-hero-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--white-60);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+  padding: 17px 4px;
+}
+.btn-hero-ghost:hover { color: var(--white); }
+
+/* HERO STATS */
+.hero-stats {
+  display: flex; gap: 48px; flex-wrap: wrap;
+  margin-top: 72px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  animation: fadeUp 0.7s 0.7s ease both;
+}
+.stat {}
+.stat-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 46px;
+  letter-spacing: 1px;
+  color: var(--blue-hi);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--white-30);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(24px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* ── SCROLL INDICATOR ──────────────────────────── */
+.scroll-hint {
+  position: absolute;
+  bottom: 32px; left: 48px;
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--white-30);
+  text-transform: uppercase;
+  animation: fadeUp 0.7s 1s ease both;
+  opacity: 0;
+}
+.scroll-line {
+  width: 40px; height: 1px;
+  background: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  left: -100%; top: 0;
+  width: 100%; height: 100%;
+  background: var(--blue);
+  animation: slide-right 2s ease-in-out infinite;
+}
+@keyframes slide-right {
+  0% { left: -100%; } 50% { left: 0; } 100% { left: 100%; }
+}
+
+/* ── SECTION BASE ──────────────────────────────── */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+.section-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 100px 48px;
+}
+
+@media (max-width: 768px) {
+  .section-inner { padding: 72px 24px; }
+  .hero { padding: 100px 24px 60px; }
+}
+
+.eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--blue-hi);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.eyebrow::before {
+  content: '';
+  display: block;
+  width: 28px; height: 1px;
+  background: var(--blue);
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(42px, 6vw, 76px);
+  letter-spacing: 2px;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.section-sub {
+  font-size: 17px;
+  color: var(--white-60);
+  line-height: 1.65;
+  max-width: 540px;
+  font-weight: 300;
+}
+
+/* ── PROBLEM SECTION ───────────────────────────── */
+#problem { background: var(--carbon-2); }
+
+.problem-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .problem-layout { grid-template-columns: 1fr; gap: 40px; }
+}
+
+.problem-quote {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: 1px;
+  color: var(--white-30);
+}
+.problem-quote em {
+  font-style: normal;
+  color: var(--white);
+  display: block;
+  -webkit-text-stroke: 0;
+}
+
+.problem-points { display: flex; flex-direction: column; gap: 24px; }
+.problem-point {
+  display: flex; gap: 18px; align-items: flex-start;
+  padding: 20px 22px;
+  background: var(--carbon-3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.problem-point:hover {
+  border-color: var(--border-b);
+  transform: translateX(4px);
+}
+.problem-point-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.problem-point-text {
+  font-size: 14px;
+  color: var(--white-60);
+  line-height: 1.6;
+}
+.problem-point-text strong { color: var(--white); display: block; margin-bottom: 4px; font-size: 15px; }
+
+/* ── HOW IT WORKS ──────────────────────────────── */
+#how { background: var(--carbon); }
+
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+@media (max-width: 860px) {
+  .how-steps { grid-template-columns: 1fr; }
+}
+
+.how-step {
+  background: var(--carbon-3);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.how-step:hover {
+  border-color: var(--border-b);
+  transform: translateY(-4px);
+}
+.how-step::before {
+  content: attr(data-num);
+  position: absolute;
+  top: -16px; right: 20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 88px;
+  color: var(--white-10);
+  letter-spacing: 2px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.how-step-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+  background: var(--blue-dim);
+  border: 1px solid var(--border-b);
+  border-radius: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--blue-hi);
+  margin-bottom: 20px;
+}
+.how-step-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.how-step-desc {
+  font-size: 14px;
+  color: var(--white-60);
+  line-height: 1.65;
+}
+
+/* ── PREVIEW SECTION ───────────────────────────── */
+#preview {
+  background: var(--carbon-2);
+  overflow: hidden;
+}
+
+.preview-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .preview-layout { grid-template-columns: 1fr; }
+}
+
+/* MOCK UI */
+.mock-ui {
+  background: var(--carbon-3);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px var(--border);
+}
+.mock-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px;
+  background: var(--carbon-4);
+  border-bottom: 1px solid var(--border);
+}
+.mock-dots { display: flex; gap: 6px; }
+.mock-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.mock-dot:nth-child(1) { background: #ff5f57; }
+.mock-dot:nth-child(2) { background: #febc2e; }
+.mock-dot:nth-child(3) { background: #28c840; }
+.mock-progress-bar {
+  flex: 1; height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 0 20px;
+  overflow: hidden;
+}
+.mock-progress-fill {
+  width: 60%;
+  height: 100%;
+  background: var(--blue);
+  box-shadow: 0 0 8px var(--blue);
+}
+.mock-body { padding: 28px; }
+.mock-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--blue-hi);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.mock-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+.mock-field {
+  background: var(--carbon-4);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--white-30);
+}
+.mock-field.filled { color: var(--white-60); border-color: var(--border-b); }
+.mock-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.mock-chip {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--white-30);
+}
+.mock-chip.on {
+  border-color: var(--blue);
+  background: rgba(26,111,255,0.12);
+  color: var(--blue-hi);
+}
+.mock-btn {
+  width: 100%;
+  background: var(--blue);
+  border: none;
+  border-radius: 8px;
+  padding: 13px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 14px;
+  box-shadow: 0 4px 16px rgba(26,111,255,0.35);
+}
+
+/* VALUE PROPS */
+.value-props { display: flex; flex-direction: column; gap: 28px; }
+
+.value-prop {
+  display: flex; gap: 20px;
+  align-items: flex-start;
+}
+.value-prop-icon {
+  width: 48px; height: 48px;
+  flex-shrink: 0;
+  background: var(--blue-dim);
+  border: 1px solid var(--border-b);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.value-prop-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.value-prop-desc {
+  font-size: 14px;
+  color: var(--white-60);
+  line-height: 1.65;
+}
+
+/* ── OUTPUT PREVIEW ────────────────────────────── */
+#output-preview { background: var(--carbon); }
+
+.output-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 56px;
+}
+@media (max-width: 860px) {
+  .output-preview-grid { grid-template-columns: 1fr; }
+}
+
+.output-card {
+  background: var(--carbon-3);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  position: relative;
+  transition: all 0.3s;
+}
+.output-card:hover {
+  border-color: var(--border-b);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+}
+.output-card-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px;
+}
+.output-card-dot {
+  width: 8px; height: 8px;
+  background: var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--blue);
+}
+.output-card-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--blue-hi);
+  text-transform: uppercase;
+}
+.output-card-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.output-card-body {
+  font-size: 13px;
+  color: var(--white-30);
+  line-height: 1.6;
+}
+
+/* FEATURED OUTPUT CARD */
+.output-card.featured {
+  grid-column: span 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  padding: 32px;
+  background: linear-gradient(135deg, var(--carbon-4) 0%, var(--carbon-3) 100%);
+  border-color: var(--border-b);
+}
+@media (max-width: 860px) {
+  .output-card.featured {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── CTA ─────────────────────────────────────────── */
+#cta {
+  background: var(--carbon-2);
+  border-top: 1px solid var(--border);
+}
+
+.cta-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 120px 48px;
+  text-align: center;
+}
+.cta-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 8vw, 96px);
+  letter-spacing: 2px;
+  line-height: 0.95;
+  margin-bottom: 24px;
+}
+.cta-title .outline {
+  -webkit-text-stroke: 2px var(--white-30);
+  color: transparent;
+}
+.cta-title .blue { color: var(--blue); }
+.cta-sub {
+  font-size: 18px;
+  color: var(--white-60);
+  line-height: 1.65;
+  max-width: 460px;
+  margin: 0 auto 48px;
+  font-weight: 300;
+}
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  padding: 20px 48px;
+  border-radius: 12px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+  transition: all 0.25s;
+  box-shadow: 0 8px 36px rgba(26,111,255,0.45);
+}
+.cta-btn:hover {
+  background: var(--blue-hi);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(26,111,255,0.6);
+}
+
+/* ── FOOTER ────────────────────────────────────── */
+footer {
+  background: var(--carbon);
+  border-top: 1px solid var(--border);
+  padding: 40px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: var(--white-30);
+}
+.footer-logo span { color: var(--blue); }
+.footer-note {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--white-30);
+}
+@media (max-width: 600px) {
+  footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px 24px; }
+}
+
+/* ── SCROLL REVEAL ─────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">DIME <span>SHOCK</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#preview">The Tool</a></li>
+    <li><a href="#output-preview">What You Get</a></li>
+    <li><a href="rfp-generator.html" class="nav-cta">Launch Generator →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <div class="pulse-dot"></div>
+    AI-Powered · Experiential Marketing
+  </div>
+  <h1 class="hero-headline">
+    The New<br>
+    Starting Point<br>
+    for <span class="blue">Experiential</span><br>
+    <span class="outline">Work.</span>
+  </h1>
+  <p class="hero-sub">
+    The old process burns hours before ideas take shape. Modern teams start with an RFP that's already thinking — strategy, creative direction, production reality, and measurement built in.
+  </p>
+  <div class="hero-actions">
+    <a href="rfp-generator.html" class="btn-hero-primary">
+      Build Your RFP <span class="arrow">→</span>
+    </a>
+    <a href="#how" class="btn-hero-ghost">
+      See how it works ↓
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-number">48hr</div>
+      <div class="stat-label">Brief to Brand Visuals</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">~65%</div>
+      <div class="stat-label">Tasks Automated</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">3×</div>
+      <div class="stat-label">Production Capacity</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">10+</div>
+      <div class="stat-label">RFP Sections Generated</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-inner">
+    <div class="problem-layout">
+      <div class="reveal">
+        <div class="eyebrow">The Problem We Solved</div>
+        <div class="problem-quote">
+          The best agencies in this industry are burning out<br>
+          <em>their best people.</em>
+        </div>
+      </div>
+      <div class="problem-points">
+        <div class="problem-point reveal reveal-delay-1">
+          <div class="problem-point-icon">📋</div>
+          <div class="problem-point-text">
+            <strong>Endless RFP Cycles</strong>
+            Every pitch starts from a blank page. Brand research, concept building, budget guessing — all on repeat. Every. Single. Time.
+          </div>
+        </div>
+        <div class="problem-point reveal reveal-delay-2">
+          <div class="problem-point-icon">💸</div>
+          <div class="problem-point-text">
+            <strong>Budgets Built from Memory</strong>
+            Spreadsheets cobbled together from last year's project. Actuals tracked in a different file. Reconciliation never happens.
+          </div>
+        </div>
+        <div class="problem-point reveal reveal-delay-3">
+          <div class="problem-point-icon">⚡</div>
+          <div class="problem-point-text">
+            <strong>Creative Work Gets Squeezed</strong>
+            The thinking that actually matters — cultural instinct, fan connection, bold ideas — gets whatever hours are left after the setup work is done.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-inner">
+    <div class="eyebrow reveal">The System</div>
+    <h2 class="section-title reveal">Three Moves.<br>One Complete RFP.</h2>
+    <p class="section-sub reveal">Drop in your brief. Review the direction. Move forward with confidence instead of guesswork.</p>
+
+    <div class="how-steps">
+      <div class="how-step reveal reveal-delay-1" data-num="01">
+        <div class="how-step-num">01</div>
+        <h3 class="how-step-title">Drop in the Brief</h3>
+        <p class="how-step-desc">Answer five smart questions about your project — or upload an existing RFP. The generator starts wherever you are. No blank page required.</p>
+      </div>
+      <div class="how-step reveal reveal-delay-2" data-num="02">
+        <div class="how-step-num">02</div>
+        <h3 class="how-step-title">Review the Direction</h3>
+        <p class="how-step-desc">AI analyzes your inputs against brand context, audience reality, and production feasibility. Clarity replaces guesswork before you pitch a single slide.</p>
+      </div>
+      <div class="how-step reveal reveal-delay-3" data-num="03">
+        <div class="how-step-num">03</div>
+        <h3 class="how-step-title">Move Forward Confidently</h3>
+        <p class="how-step-desc">Get a complete, structured RFP — strategy, creative direction, budget framework, KPIs and next steps — ready to send to agencies or internal stakeholders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREVIEW / TOOL -->
+<section id="preview">
+  <div class="section-inner">
+    <div class="preview-layout">
+      <!-- MOCK UI -->
+      <div class="mock-ui reveal">
+        <div class="mock-topbar">
+          <div class="mock-dots">
+            <div class="mock-dot"></div>
+            <div class="mock-dot"></div>
+            <div class="mock-dot"></div>
+          </div>
+          <div class="mock-progress-bar">
+            <div class="mock-progress-fill"></div>
+          </div>
+          <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--white-30)">03/05</div>
+        </div>
+        <div class="mock-body">
+          <div class="mock-eyebrow">Step 03 / 05</div>
+          <div class="mock-title">Set the Vibe</div>
+          <div class="mock-chips">
+            <div class="mock-chip on">Modern</div>
+            <div class="mock-chip on">High-Tech</div>
+            <div class="mock-chip">Premium</div>
+            <div class="mock-chip on">Sports / Fan Zone</div>
+            <div class="mock-chip">Gritty</div>
+            <div class="mock-chip">Immersive</div>
+            <div class="mock-chip on">Urban</div>
+            <div class="mock-chip">Festival</div>
+          </div>
+          <div class="mock-field filled">Nike Fan Zone · Super Bowl · New Orleans</div>
+          <div class="mock-field">Budget: $150,000 – $400,000</div>
+          <button class="mock-btn">CONTINUE →</button>
+        </div>
+      </div>
+
+      <!-- VALUE PROPS -->
+      <div class="value-props reveal reveal-delay-2">
+        <div class="eyebrow">Built for Brand Leaders</div>
+        <h2 class="section-title" style="font-size:clamp(36px,4vw,58px); margin-bottom:36px;">Everything a creative director knows.<br>Ready in minutes.</h2>
+
+        <div class="value-prop">
+          <div class="value-prop-icon">🎯</div>
+          <div>
+            <div class="value-prop-title">Confident, Strategic Output</div>
+            <p class="value-prop-desc">Understand what's working, where, and why — before you pitch or plan. Every RFP comes with a strategic foundation grounded in production reality.</p>
+          </div>
+        </div>
+        <div class="value-prop">
+          <div class="value-prop-icon">🔥</div>
+          <div>
+            <div class="value-prop-title">Creative Credibility</div>
+            <p class="value-prop-desc">Generate ambitious ideas that reference real-world constraints. Budgets, timelines, and tradeoffs are clarified early so teams move forward instead of guessing.</p>
+          </div>
+        </div>
+        <div class="value-prop">
+          <div class="value-prop-icon">⚡</div>
+          <div>
+            <div class="value-prop-title">Effortless Scale</div>
+            <p class="value-prop-desc">Three research modes — Fast, Expert, Max. Whether you need a quick summary or a deep-dive brief, the output matches your timeline.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTPUT PREVIEW -->
+<section id="output-preview">
+  <div class="section-inner">
+    <div class="eyebrow reveal">What You Get</div>
+    <h2 class="section-title reveal">A Complete RFP.<br>Not a Template.</h2>
+    <p class="section-sub reveal">Ten fully-built sections covering everything from executive summary to post-event measurement. Sharp enough to send directly to agency partners or internal leadership.</p>
+
+    <div class="output-preview-grid">
+      <div class="output-card featured reveal">
+        <div>
+          <div class="output-card-header">
+            <div class="output-card-dot"></div>
+            <div class="output-card-label">Example Output</div>
+          </div>
+          <div class="output-card-title" style="font-size:28px; margin-bottom:16px;">Executive Summary</div>
+          <p class="output-card-body" style="font-size:14px; color:var(--white-60);">
+            The Nike Fan Zone is a 10,000 sq ft immersive activation anchored adjacent to the Superdome in New Orleans, designed to capture the cultural energy of Super Bowl weekend and convert it into brand loyalty with 18–34 sneaker enthusiasts. The activation runs 4 days, accommodating 2,500 guests per day across three distinct experience zones: a custom-build court, an AR product try-on bay, and a limited-drop retail capsule.
+          </p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="background:var(--carbon-5);border:1px solid var(--border);border-radius:10px;padding:16px;">
+            <div style="font-size:10px;letter-spacing:2px;color:var(--white-30);text-transform:uppercase;margin-bottom:8px;font-family:'Space Mono',monospace;">Budget Framework</div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span style="color:var(--white-60)">Production Build</span><span style="color:var(--white);font-family:'Space Mono',monospace">$145,000</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span style="color:var(--white-60)">Staffing & Ops</span><span style="color:var(--white);font-family:'Space Mono',monospace">$62,000</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span style="color:var(--white-60)">Tech & Digital</span><span style="color:var(--white);font-family:'Space Mono',monospace">$48,000</span></div>
+            <div style="height:1px;background:var(--border);margin:10px 0;"></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;"><span>Estimated Total</span><span style="color:var(--blue-hi);font-family:'Space Mono',monospace">$320,000</span></div>
+          </div>
+          <div style="background:var(--carbon-5);border:1px solid var(--border);border-radius:10px;padding:16px;">
+            <div style="font-size:10px;letter-spacing:2px;color:var(--white-30);text-transform:uppercase;margin-bottom:10px;font-family:'Space Mono',monospace;">KPIs</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <span style="background:var(--blue-dim);border:1px solid var(--border-b);border-radius:6px;padding:5px 10px;font-size:11px;color:var(--blue-hi)">10K Total Footfall</span>
+              <span style="background:var(--blue-dim);border:1px solid var(--border-b);border-radius:6px;padding:5px 10px;font-size:11px;color:var(--blue-hi)">40% Dwell 10+ min</span>
+              <span style="background:var(--blue-dim);border:1px solid var(--border-b);border-radius:6px;padding:5px 10px;font-size:11px;color:var(--blue-hi)">500K Social Reach</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="output-card reveal reveal-delay-1">
+        <div class="output-card-header">
+          <div class="output-card-dot"></div>
+          <div class="output-card-label">Section</div>
+        </div>
+        <div class="output-card-title">Creative Direction</div>
+        <p class="output-card-body">Concept territories, aesthetic references, experience tone, and the brand narrative woven through every touchpoint.</p>
+      </div>
+      <div class="output-card reveal reveal-delay-2">
+        <div class="output-card-header">
+          <div class="output-card-dot"></div>
+          <div class="output-card-label">Section</div>
+        </div>
+        <div class="output-card-title">Operational Considerations</div>
+        <p class="output-card-body">Permitting, power, staffing ratios, throughput strategy, fabrication constraints, venue politics, and insurance realities.</p>
+      </div>
+      <div class="output-card reveal reveal-delay-3">
+        <div class="output-card-header">
+          <div class="output-card-dot"></div>
+          <div class="output-card-label">Section</div>
+        </div>
+        <div class="output-card-title">Next Steps</div>
+        <p class="output-card-body">Vendor categories required, agency briefing guidance, timeline milestones, and a clear decision framework for moving forward.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="eyebrow reveal" style="justify-content:center;">Ready to Build</div>
+    <h2 class="cta-title reveal">
+      Stop Starting<br>
+      From a <span class="blue">Blank</span><br>
+      <span class="outline">Page.</span>
+    </h2>
+    <p class="cta-sub reveal">Build your next activation RFP in minutes. Strategy, creative direction, production reality, and measurement — all in one document.</p>
+    <div class="reveal">
+      <a href="rfp-generator.html" class="cta-btn">
+        BUILD YOUR RFP <span>→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">DIME <span>SHOCK</span></div>
+  <div class="footer-note">RFP GENERATOR · AI-POWERED · © 2026</div>
+</footer>
+
+<script>
+// ── CURSOR ───────────────────────────────────────
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx + 'px';
+  dot.style.top  = my + 'px';
+});
+
+function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+// ── SCROLL REVEAL ─────────────────────────────────
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// ── ANIMATED COUNTER ─────────────────────────────
+function animCount(el, end, suffix, duration) {
+  let start = 0;
+  const step = end / (duration / 16);
+  const tick = () => {
+    start = Math.min(start + step, end);
+    el.textContent = (Number.isInteger(end) ? Math.floor(start) : start.toFixed(0)) + suffix;
+    if (start < end) requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+// Trigger counters when hero stats visible
+const heroStats = document.querySelector('.hero-stats');
+const statObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    statObs.disconnect();
+  }
+}, { threshold: 0.5 });
+if (heroStats) statObs.observe(heroStats);
+</script>
+</body>
+</html>
